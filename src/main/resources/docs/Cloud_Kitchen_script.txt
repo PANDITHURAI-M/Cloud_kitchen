@@ -1,0 +1,1464 @@
+user script 
+
+INSERT INTO users (
+    first_name,
+    last_name,
+    phone_number,
+    is_phone_verified,
+    email,
+    password_hash,
+    is_email_verified,
+    failed_login_attempts,
+    profile_image_url,
+    sso_provider,
+    sso_provider_subject,
+    two_factor_secret,
+    two_factor_enabled,
+    account_locked_until,
+    last_login_at,
+    last_login_ip,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    is_active,
+    is_deleted
+)
+VALUES
+(
+    'Super',
+    'admin',
+    '9345672786',
+    true,
+    'super.admin@coherent.in',
+    crypt('superadmin@123', gen_salt('bf'),
+    true,
+    0,
+    'https://example.com/profiles/superAdmin.png',
+    NULL,
+    NULL,
+    NULL,
+    false,
+    NULL,
+    NOW(),
+    '192.168.1.10',
+    'system',
+    NOW(),
+    'system',
+    NOW(),
+    true,
+    false
+),
+(
+    'Client',
+    'admin',
+    '9878765654',
+    true,
+    'client.admin@coherent.in',
+    crypt('clientAdmin@123', gen_salt('bf'),
+    true,
+    1,
+    'https://example.com/profiles/clientAdmin.png',
+    'GOOGLE',
+    'google-oauth2|10001',
+    NULL,
+    false,
+    NULL,
+    NOW(),
+    '192.168.1.11',
+    'admin',
+    NOW(),
+    'admin',
+    NOW(), 
+    true,
+    false
+),
+(
+    'tenant',
+    'admin1',
+    '9123456789',
+    true,
+    'tenant.admin1@coherent.in',
+    crypt('tenantAdmin@123',gen_salt('bf'),
+    true,
+    0,
+    'https://example.com/profiles/tenentAdmin.png',
+    NULL,
+    NULL,
+    NULL,
+    false,
+    NULL,
+    NOW(),
+    '192.168.1.12',
+    'system',
+    NOW(),
+    'system',
+    NOW(),
+    true,
+    false
+),
+(
+    'Staff',
+    NULL,
+    '9012345678',
+    false,
+    'staff@coherent.in',
+  crypt('staff@123',gen_salt('bf'),
+    
+    false,
+    2,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    false,
+    NOW() + INTERVAL '1 hour',
+    NULL,
+    '192.168.1.13',
+    'system',
+    NOW(),
+    'system',
+    NOW(),
+    true,
+    false
+),
+(
+    'Priya',
+    'Singh',
+    '9988776655',
+    true,
+    'priya.singh@coherent.in',
+     crypt('priya@123',gen_salt('bf'),
+    true,
+    0,
+    'https://example.com/profiles/priya.png',
+    'FACEBOOK',
+    'facebook|55555',
+    NULL,
+    false,
+    NULL,
+    NOW(),
+    '192.168.1.14',
+    'admin',
+    NOW(),
+    'admin',
+    NOW(),
+    true,
+    false
+),
+(
+    'tenant',
+    'admin2',
+    '9123456789',
+    true,
+    'tenant.admin2@coherent.in',
+    'tenentAdmin@123',
+    true,
+    0,
+    'https://example.com/profiles/tenentAdmin.png',
+    NULL,
+    NULL,
+    NULL,
+    false,
+    NULL,
+    NOW(),
+    '192.168.1.12',
+    'system',
+    NOW(),
+    'system',
+    NOW(),
+    true,
+    false
+)
+
+
+// role
+
+INSERT INTO role (
+    client_id,
+    tenant_id,
+    role_code,   
+    role_name,
+    role_type,
+    role_scope,
+    description,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    is_active,
+    is_deleted
+)
+VALUES
+(
+    null,
+    null,
+    'SUPER_ADMIN',
+    'Super Administrator',
+    'SYSTEM',
+    'SYSTEM',
+    'Full system access with all permissions',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    true,
+    false
+),
+(
+    null,
+    null,
+    'TENANT_ADMIN',
+    'Tenant Administrator',
+    'TENANT','TENANT',
+    'Manages Tenant and day-to-day operations',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    true,
+    false
+),
+(
+    null,
+    null,
+    'CLIENT_ADMIN'(A2B),
+    'Client Administrator',
+    'CLIENT',
+    'CLIENT',
+    'Administrative access for client organization',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    true,
+    false
+),
+(
+    null,
+    null,
+    'STAFF',
+    'STAFF',
+    'OPERATION',
+    'TENANT',
+    'Standard staff for tenant organization',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    true,
+    false
+);
+
+
+
+
+//user  role table
+
+
+INSERT INTO user_role (
+    user_id,
+    role_id,
+    client_id,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    is_deleted,
+    tenant_id
+)
+VALUES
+(
+    1,   -- user_id
+    1,   -- role_id (SUPER ADMIN)
+    null,   -- client_id
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false,
+    null
+),
+(
+    3,   -- user_id
+    2,   -- role_id (TENANT1)
+    1,
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false,
+    1
+),
+(
+    6,   -- user_id
+    2,   -- role_id (TENANT2)
+    1,
+    2,
+    NOW(),
+    1,
+    NOW(),
+    false,
+    2
+),
+(
+    2,   -- user_id
+    3,   -- role_id (CLIENT)
+    1,
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false,
+    null
+),
+(
+    4,   -- user_id(STAFF)
+    4,
+    1,
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false,
+    1
+),
+(
+    5,   -- user_id(STAFF)
+    4,
+    1,
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false,
+    2
+);
+
+
+
+
+
+//   subscription Plan 
+ 
+
+INSERT INTO subscription_plans(
+    plan_code,
+    plan_name,
+    description,
+    currency,
+    price_per_month,
+    price_per_year,
+    created_at,
+    created_by,
+    updated_at,
+    updated_by,
+    is_active,
+    is_deleted
+)
+VALUES
+(
+    'STANDARD',
+    'Standard Plan',
+    'Ideal for growing businesses',
+    'INR',
+    999.00,
+    9999.00,
+    NOW(),
+    1,
+    NOW(),
+    1,
+    true,
+    false
+),
+(
+    'PREMIUM',
+    'Premium Plan',
+    'Best for established organizations',
+    'INR',
+    1999.00,
+    19999.00,
+    NOW(),
+    1,
+    NOW(),
+    1,
+    true,
+    false
+),
+(
+    'FREE',
+    'Free Plan',
+    'Free trial plan with limited features',
+    'INR',
+    0.00,
+    0.00,
+    NOW(),
+    1,
+    NOW(),
+    1,
+    true,
+    false
+);
+
+
+// clients 
+	INSERT INTO kyntra_auth.clients(
+	client_id, client_name, client_type_id,
+        email, phone_number, alternate_phone_number, 
+        business_name, business_registration_number, tax_id, 
+        logo_url, onboarding_completed, status, city,  
+        address, state, postal_code, 
+        country, created_by, created_at, 
+        updated_by, updated_at, is_deleted)
+	VALUES (1, 'A2b Bhavan', 1,'A2B@gmail.com',1234568790, 9876543210,
+                'Restaurant', 'A2bHotel001',null,
+                null, true, 1 , 'Coimbatore', 
+                'Main Street Gandhipuram' ,'Tamil Nadu', 628902,
+                'India', 1, NOW(),
+                1, NOW(), false),
+                (2,'Iyyangar' , 1,'Iyyangar@gmail.com',1234658790, 9876453210,
+                'Cafe', 'Iyyangar001',null,
+                null, true, 1 , 'Coimbatore', 
+                'Race Course' ,'Tamil Nadu', 628903,
+                'India', 1, NOW(),
+                1, NOW(), false),
+                (3, 'Salem RR', 1,'salemrr@gmail.com',1234567809, 9786543201,
+                'Restaurant ', 'SalemRR005',null,
+                null, true, 1 , 'Coimbatore', 
+                'ESI Singanallur' ,'Tamil Nadu', 628907,
+                'India', 1, NOW(),
+                1, NOW(), false)
+;
+
+
+INSERT INTO kyntra_auth.tenants(
+	id, client_id, tenant_name, tenant_code, outlet_type, email,
+	phone_number, alternate_phone_number, address_line, city, state, 
+	country, postal_code, latitude, longitude, fssai_no, 
+	gst_number, operating_hours, food_type, status, is_delivery_enabled, 
+	is_takeaway_enabled, created_at, updated_at, created_by, updated_by, is_active)
+	VALUES 
+-- Tenant 1 
+(1, 1, 'A2B Sub Branch', 'A2B002', ?, 'A2BSubBranch2@gmail.com',
+	1237894560,9456012378 , 'Avinashi Road ,Sitra Airport', 'Coimbatore', 'Tamil Nadu',
+	'India', '628910', '11.075922', '77.0024808', null',
+	null, null, 'VEG', 1, 1,
+	1, NOW(), NOW(), 1, 1, 1)
+
+-- Tenant 2
+(2, 1, 'A2B Main Branch', 'A2B001', 'MAIN', 'a2bmain@gmail.com',
+ 9876543210, 9123456789, 'Gandhipuram Main Road', 'Coimbatore', 'Tamil Nadu',
+ 'India', '641012', '11.016844', '76.955832', 'FSSAI123456',
+ 'GSTTN1234A1Z5', '06:00-22:30', 'VEG', 1, 1,
+ 1, NOW(), NOW(), 1, 1, 1),
+
+-- Tenant 3
+(3, 1, 'A2B RS Puram', 'A2B003', 'BRANCH', 'a2brspuram@gmail.com',
+ 9988776655, 9090909090, 'RS Puram East Street', 'Coimbatore', 'Tamil Nadu',
+ 'India', '641002', '11.008975', '76.951762', 'FSSAI789456',
+ 'GSTTN5678B2Z6', '07:00-23:00', 'VEG', 1, 1,
+ 1, NOW(), NOW(), 1, 1, 1),
+
+-- Tenant 4
+(4, 1, 'A2B Peelamedu', 'A2B004', 'FRANCHISE', 'a2bpeelamedu@gmail.com',
+ 9443322110, 9554433221, 'Peelamedu Industrial Area', 'Coimbatore', 'Tamil Nadu',
+ 'India', '641004', '11.029123', '77.039456', NULL,
+ NULL, '08:00-22:00', 'VEG', 1, 1,
+ 0, NOW(), NOW(), 1, 1, 1),
+
+-- Tenant 5
+(5, 1, 'A2B Airport Road', 'A2B005', 'BRANCH', 'a2bairport@gmail.com',
+ 9000011111, 9000022222, 'Airport Road Near Sitra', 'Coimbatore', 'Tamil Nadu',
+ 'India', '641014', '11.075500', '77.002200', 'FSSAI456789',
+ 'GSTTN9012C3Z7', '05:30-23:30', 'VEG', 1, 1,
+ 1, NOW(), NOW(), 1, 1, 1);
+
+
+// client subscription plan 
+INSERT INTO kyntra_auth.client_subscription_plan_mapping (
+    client_subscription_id,
+    client_id,
+    subscription_plan_id,
+    subscription_start_date,
+    subscription_end_date,
+    status
+)
+VALUES
+-- Existing (fixed)
+(1, 1, 3, NOW(), NOW() + INTERVAL '1 year', 1),
+
+-- Entry 2
+(2, 2, 2, NOW(), NOW() + INTERVAL '6 months', 1),
+
+-- Entry 3
+(3, 3, 1, NOW(), NOW() + INTERVAL '1 month', 1);
+
+
+// feature flag
+
+
+INSERT INTO feature_flags (
+    feature_name,
+    feature_key,
+    feature_data_type,
+    category,
+    description,
+    created_at,
+    created_by,
+    updated_at,
+    updated_by,
+    is_global_enabled,
+    is_active
+)
+VALUES
+(
+    'Max Outlet',
+    'MAX_OUTLETS',
+    'NUMBER',
+    'TENANT_LIMIT',
+    'Defines the maximum number of outlets allowed for a subscription plan',
+    NOW(),
+    1,
+    NOW(),
+    1,
+    false,
+    true
+),
+(
+    'Inventory Module',
+    'INVENTORY_MODULE',
+    'BOOLEAN',
+    'Module',
+    'Enable Inventory Tracking for a subscription plan',
+    NOW(),
+    1,
+    NOW(),
+    1,
+    false,
+    true
+),
+(
+    'Order Volume Limit',
+    'ORDER_VOLUME_LIMIT',
+    'ACTION_LIMIT',
+    'Order Engine',
+    'Defines the maximum number of Orders allowed Per day Limit for a subscription plan',
+    NOW(),
+    1,
+    NOW(),
+    1,
+    false,
+    true
+),
+(
+    'Aggregator Access',
+    'AGGREGATOR_ACCESS',
+    'LIST',
+    'Integrations',
+    'Defines the allowed aggregators marketplace for a subscription plan',
+    NOW(),
+    1,
+    NOW(),
+    1,
+    false,
+    true
+),
+(
+    'Seasonal Promo',
+    'SEASONAL_PROMO',
+    'DATE_RANGE',
+    'Marketing',
+    'Defines the Date Range of Seasonal Promo for a subscription plan',
+    NOW(),
+    1,
+    NOW(),
+    1,
+    false,
+    true
+),
+(
+    'Orders Unlimited',
+    'ORDERS_UNLIMITED',
+    'UNLIMITED',
+    'No cap on processing',
+    'Defines the maximum number of outlets allowed for a subscription plan',
+    NOW(),
+    1,
+    NOW(),
+    1,
+    false,
+    true
+)
+
+;
+
+
+
+
+INSERT INTO subscription_feature_mapping (
+    subscription_plan_id,
+    feature_flag_id,
+    feature_limit_value,
+    period_type,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    disabled_at,
+    is_enabled
+)
+VALUES
+(
+    3,          -- BASIC plan
+    1,          -- Feature: Max Outlet
+    '2',
+    'MONTHLY',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    NULL,
+    true
+),
+(
+    2,          -- STANDARD plan
+    1,          -- Feature: Max Outlet
+    '5',
+    'MONTHLY',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    NULL,
+    true
+),
+(
+    1,          -- PREMIUM plan
+    1,          -- Feature: Max Outlet
+    '10',
+    'YEARLY',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    NULL,
+    true
+);
+
+
+// modules table
+
+	
+
+
+
+INSERT INTO subscription_modules_mapping (
+    subscription_plan_id,
+    module_id,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    is_deleted
+)
+VALUES
+-- =========================
+-- TRIAL PLAN
+-- =========================
+(
+    1,  -- TRIAL
+    1,  -- USER_AND_ACCESS
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+
+-- =========================
+-- STANDARD PLAN
+-- =========================
+(
+    2,  -- STANDARD
+    1,  -- USER_AND_ACCESS
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    2,  -- STANDARD
+    2,  -- OPERATIONS_AND_SUPPORT
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+
+-- =========================
+-- PREMIUM PLAN
+-- =========================
+(
+    3,  -- PREMIUM
+    1,  -- USER_AND_ACCESS
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    3,  -- PREMIUM
+    2,  -- OPERATIONS_AND_SUPPORT
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+);
+
+INSERT INTO kyntra_auth.role_permissions(
+	permission_id, role_id,	created_at,
+        updated_at, created_by, 
+	updated_by, is_deleted)
+	VALUES 
+-- Super Admin Permissions
+(1, 1, NOW(), NOW(), 1, 1, false),
+(2, 1,NOW(), NOW(), 1, 1, false),
+(3, 1, NOW(), NOW(), 1, 1, false),
+(4, 1, NOW(), NOW(), 1, 1, false),
+(5, 1, NOW(), NOW(), 1, 1, false),
+(6, 1, NOW(), NOW(), 1, 1, false),
+(7, 1, NOW(), NOW(), 1, 1, false),
+(8, 1, NOW(), NOW(), 1, 1, false),
+(9, 1, NOW(), NOW(), 1, 1, false),
+(10, 1, NOW(), NOW(), 1, 1, false),
+(11, 1, NOW(), NOW(), 1, 1, false),
+(12, 1, NOW(), NOW(), 1, 1, false),
+(13, 1, NOW(), NOW(), 1, 1, false),
+(13, 1, NOW(), NOW(), 1, 1, false),
+(14, 1, NOW(), NOW(), 1, 1, false),
+(15, 1, NOW(), NOW(), 1, 1, false),
+(16, 1, NOW(), NOW(), 1, 1, false),
+(17, 1, NOW(), NOW(), 1, 1, false),
+(18, 1, NOW(), NOW(), 1, 1, false),
+(19, 1, NOW(), NOW(), 1, 1, false),
+(20, 1, NOW(), NOW(), 1, 1, false),
+(21, 1, NOW(), NOW(), 1, 1, false),
+(22, 1, NOW(), NOW(), 1, 1, false),
+(23, 1, NOW(), NOW(), 1, 1, false),
+(23, 1, NOW(), NOW(), 1, 1, false),
+(24, 1, NOW(), NOW(), 1, 1, false),
+(25, 1, NOW(), NOW(), 1, 1, false),
+(26, 1, NOW(), NOW(), 1, 1, false),
+(27, 1, NOW(), NOW(), 1, 1, false),
+(28, 1, NOW(), NOW(), 1, 1, false),
+(29, 1, NOW(), NOW(), 1, 1, false),
+(30, 1, NOW(), NOW(), 1, 1, false),
+(31, 1, NOW(), NOW(), 1, 1, false),
+(32, 1, NOW(), NOW(), 1, 1, false),
+(33, 1, NOW(), NOW(), 1, 1, false),
+(34, 1, NOW(), NOW(), 1, 1, false),
+(35, 1, NOW(), NOW(), 1, 1, false),
+(36, 1, NOW(), NOW(), 1, 1, false),
+
+-- Client Admin Permissions
+ 
+(2, 3, NOW(), NOW(), 1, 1, false),
+(3, 3, NOW(), NOW(), 1, 1, false),
+(5, 3, NOW(), NOW(), 1, 1, false),
+(6, 3,  NOW(), NOW(), 1, 1, false),
+(7, 3, NOW(), NOW(), 1, 1, false),
+(8, 3, NOW(), NOW(), 1, 1, false),
+(9, 3, NOW(), NOW(), 1, 1, false),
+(10, 3, NOW(), NOW(), 1, 1, false),
+(11, 3, NOW(), NOW(), 1, 1, false),
+(12, 3, NOW(), NOW(), 1, 1, false),
+(17, 3, NOW(), NOW(), 1, 1, false),
+(18, 3, NOW(), NOW(), 1, 1, false),
+(19, 3, NOW(), NOW(), 1, 1, false),
+(20, 3, NOW(), NOW(), 1, 1, false),
+(21, 3, NOW(), NOW(), 1, 1, false),
+(22, 3, NOW(), NOW(), 1, 1, false),
+(23, 3, NOW(), NOW(), 1, 1, false),
+(24, 3, NOW(), NOW(), 1, 1, false),
+(25, 3,  NOW(), NOW(), 1, 1, false),
+(26, 3, NOW(), NOW(), 1, 1, false),
+(27, 3, NOW(), NOW(), 1, 1, false),
+(28, 3, NOW(), NOW(), 1, 1, false),
+
+
+-- Tenant Admin Permissions
+(5, 2,  NOW(), NOW(), 1, 1, false),
+(6, 2,  NOW(), NOW(), 1, 1, false),
+(7, 2,  NOW(), NOW(), 1, 1, false),
+(8, 2,  NOW(), NOW(), 1, 1, false),
+(9, 2,  NOW(), NOW(), 1, 1, false),
+(10, 2,  NOW(), NOW(), 1, 1, false),
+(11, 2,  NOW(), NOW(), 1, 1, false),
+(12, 2,  NOW(), NOW(), 1, 1, false),
+(17, 2,NOW(), NOW(), 1, 1, false),
+(18, 2, NOW(), NOW(), 1, 1, false),
+(19, 2, NOW(), NOW(), 1, 1, false),
+(20, 2, NOW(), NOW(), 1, 1, false),
+(21, 2,  NOW(), NOW(), 1, 1, false),
+(22, 2,  NOW(), NOW(), 1, 1, false),
+(23, 2,  NOW(), NOW(), 1, 1, false),
+(24, 2,  NOW(), NOW(), 1, 1, false),
+(25, 2,  NOW(), NOW(), 1, 1, false),
+(26, 2,  NOW(), NOW(), 1, 1, false),
+(27, 2,  NOW(), NOW(), 1, 1, false),
+(28, 2,  NOW(), NOW(), 1, 1, false),
+
+-- Staff Permissions
+
+(20, 4, NOW(), NOW(), 1, 1, false),
+(25, 4, NOW(), NOW(), 1, 1, false),
+(26, 4, NOW(), NOW(), 1, 1, false),
+(27, 4, NOW(), NOW(), 1, 1, false),
+(28, 4, NOW(), NOW(), 1, 1, false) 	
+;
+
+
+INSERT INTO permissions (
+    group_id,
+    module_id,
+    permission_code,
+    permission_name,
+    description,
+    created_by,
+    updated_by,
+    is_deleted,
+    created_at,
+    updated_at 
+)
+VALUES
+-- =========================
+-- USER_AND_ACCESS MODULE
+-- =========================
+(
+    1,
+    1,
+    'CLIENT_CREATE',
+    'Create Client',
+    'Allows creating new Client in the system',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    1,
+    1,
+    'CLIENT_VIEW',
+    'View Client',
+    'Allows viewing Client details',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    1,
+    1,
+    'CLIENT_UPDATE',
+    'Update Client',
+    'Allows updating Client information',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    1,
+    1,
+    'CLIENT_DELETE',
+    'Delete Client',
+    'Allows deleting or deactivating Client',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    2,
+    1,
+    'ROLE_CREATE',
+    'Create Roles',
+    'Allows creating roles',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),(
+    2,
+    1,
+    'ROLE_VIEW',
+    'View Roles',
+    'Allows view roles',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),(
+    2,
+    1,
+    'ROLE_UPDATE',
+    'Update Roles',
+    'Allows updating roles',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),(
+    2,
+    1,
+    'ROLE_DELETE',
+    'Delete Roles',
+    'Allows deleting roles',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+)
+
+(
+    3,
+    2,
+    'USERS_CREATE',
+    'Create Users',
+    'Allows onboarding new Users',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    3,
+    2,
+    'USERS_VIEW',
+    'View Users',
+    'Allows viewing Users details',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    3,
+    2,
+    'USERS_UPDATE',
+    'Update Client',
+    'Allows updating client information',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    3,
+    2,
+    'USERS_DELETE',
+    'Delete Users',
+    'Allows deleting or disabling Users',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+-- =========================
+-- OPERATIONS_AND_SUPPORT MODULE
+-- =========================
+
+(
+    4,
+    2,
+    'PERMISSIONS_CREATE',
+    'Permissions Create',
+    'Allows access to Create Permissions',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    4,
+    2,
+    'PERMISSIONS_VIEW',
+    'Permissions View',
+    'Allows access to View Permissions',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+
+(
+    4,
+    2,
+    'PERMISSIONS_UPDATE',
+    'Permissions Update',
+    'Allows access to Update Permissions',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    4,
+    2,
+    'PERMISSIONS_DELETE',
+    'Permissions Delete',
+    'Allows access to Delete Permissions',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    5,
+    2,
+    'MENU_CREATE',
+    'Menu Create',
+    'Allows access to Create Menu',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    5,
+    2,
+    'MENU_VIEW',
+    'Menu View',
+    'Allows access to View Menu',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+
+(
+    5,
+    2,
+    'MENU_UPDATE',
+    'Menu Update',
+    'Allows access to Update Menu ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    5,
+    2,
+    'MENU_DELETE',
+    'Menu Delete',
+    'Allows access to Delete Menu',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    6,
+    2,
+    'DELIVERY_CREATE',
+    'Delivery Create',
+    'Allows access to Create Delivery',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    6,
+    2,
+    'DELIVERY_VIEW',
+    'Delivery View',
+    'Allows access to Update Delivery',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    6,
+    2,
+    'DELIVERY_UPDATE',
+    'Delivery Update',
+    'Allows access to View Delivery',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+
+(
+    6,
+    2,
+    'DELIVERY_DELETE',
+    'Delivery Delete',
+    'Allows access to Delete Delivery ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    7,
+    2,
+    'SUPPORT_CREATE',
+    'Support Create',
+    'Allows access to Create Support ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    7,
+    2,
+    'SUPPORT_VIEW',
+    'Support View',
+    'Allows access to Update View ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    7,
+    2,
+    'SUPPORT_UPDATE',
+    'Support Update',
+    'Allows access to Update Support ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    7,
+    2,
+    'SUPPORT_DELETE',
+    'Support Delete',
+    'Allows access to Delete  Support ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    8,
+    2,
+    'FEATURE_CREATE',
+    'Feature Create',
+    'Allows access to Create Feature ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    8,
+    2,
+    'FEATURE_VIEW',
+    'Feature View',
+    'Allows access to View Feature ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+
+(
+    8,
+    2,
+    'FEATURE_UPDATE',
+    'Feature Update',
+    'Allows access to Update Feature ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    8,
+    2,
+    'FEATURE_DELETE',
+    'Feature Delete',
+    'Allows access to Delete Feature ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    9,
+    2,
+    'SUBSCRIPTION_CREATE',
+    'Subscription Create',
+    'Allows access to Create Subscription ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    9,
+    2,
+    'SUBSCRIPTION_VIEW',
+    'Subscription View',
+    'Allows access to View Subscription ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    9,
+    2,
+    'SUBSCRIPTION_UPDATE',
+    'Subscription Update',
+    'Allows access to Update Subscription ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+),
+(
+    9,
+    2,
+    'SUBSCRIPTION_DELETE',
+    'Subscription Delete',
+    'Allows access to Delete Subscription ',
+    1,
+    1,
+    false,
+    NOW(),
+    NOW()
+)
+;
+
+
+INSERT INTO permission_groups (
+    module_id,
+    group_name,
+    description,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    is_deleted
+)
+VALUES
+-- =========================
+-- USER_AND_ACCESS MODULE
+-- =========================
+(
+    1,
+    'Client',
+    'Permissions related to client creation, update, and deactivation',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    1,
+    'Roles',
+    'Permissions related to users creation, assignment, and updates',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    1,
+    'Users',
+    'Permissions related to user creation, update, and deactivation',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+   1,
+   'Permissions',
+   'Permissions related to permission creation,update and deactivation,
+    1,
+    NOW(),
+    1,
+    NOW(),
+   false
+),
+
+-- =========================
+-- OPERATIONS_AND_SUPPORT MODULE
+-- =========================
+(
+    2,
+    'Menu',
+    'Permissions related to menu creation, updates, pricing, and availability',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    2,
+    'Delivery',
+    'Permissions related to order delivery, delivery partners, and order tracking',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    2,
+    'Support',
+    'Permissions related to customer support, issue resolution, and complaints',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    2,
+    'Feature',
+    'Permissions related to enabling, disabling, and managing application features',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+),
+(
+    2,
+    'Subscription',
+    'Permissions related to subscription plans, billing, and renewals',
+    1,
+    NOW(),
+    1,
+    NOW(),
+    false
+);
+
+
+
+INSERT INTO subscription_permission_mapping (
+    subscription_plan_id,
+    permission_id,
+    module_mapping_id,
+    created_by,
+    created_at,
+    updated_by,
+    updated_at,
+    is_deleted
+)
+VALUES
+-- =========================
+-- TRIAL PLAN (Limited Access)
+-- =========================
+(1, 2, 1, 1, NOW(), 1, NOW(), false), -- USER_VIEW
+(1, 7, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_VIEW
+
+-- =========================
+-- STANDARD PLAN
+-- =========================
+-- User & Access
+(2, 1, 1, 1, NOW(), 1, NOW(), false), -- USER_CREATE
+(2, 2, 1, 1, NOW(), 1, NOW(), false), -- USER_VIEW
+(2, 3, 1, 1, NOW(), 1, NOW(), false), -- USER_UPDATE
+
+-- Operations & Support
+(2, 6, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_CREATE
+(2, 7, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_VIEW
+(2, 8, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_UPDATE
+
+-- =========================
+-- PREMIUM PLAN (Full Access)
+-- =========================
+-- User & Access
+(3, 1, 1, 1, NOW(), 1, NOW(), false), -- USER_CREATE
+(3, 2, 1, 1, NOW(), 1, NOW(), false), -- USER_VIEW
+(3, 3, 1, 1, NOW(), 1, NOW(), false), -- USER_UPDATE
+(3, 4, 1, 1, NOW(), 1, NOW(), false), -- USER_DELETE
+(3, 5, 1, 1, NOW(), 1, NOW(), false), -- ROLE_MANAGE
+
+-- Operations & Support
+(3, 6, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_CREATE
+(3, 7, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_VIEW
+(3, 8, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_UPDATE
+(3, 9, 2, 1, NOW(), 1, NOW(), false), -- CLIENT_DELETE
+(3,10, 2, 1, NOW(), 1, NOW(), false); -- SUPPORT_ACCESS
+
+// api master 
+insert into kyntra_auth.api_master (permission_id,api_path,method,description) 
+values
+(118,'/api/tenants','POST','Tenant Creation api and method'),
+(119,'/api/tenants','GET','Tenant View api and method'),
+(120,'/api/tenants','PUT','Tenant Updation api and method'),
+(121,'/api/tenants','DELETE','Tenant Deletion api and method');
+
+
+// Api Feature Mapping
+insert into kyntra_auth.api_feature_mapping
+(permission_id,feature_flag_id,created_at,updated_at , is_deleted)
+values 
+(118,1,NOW(),NOW(),false);
+(119,1,NOW(),NOW(),false),
+(120,1,NOW(),NOW(),false),
+(121,1,NOW(),NOW(),false); 
+
+// Client Feature Usage
+insert into kyntra_auth.client_feature_usage
+(client_id,feature_flag_id , usage_count , last_reset_at,next_reset_at,period_type)
+values
+(1,1,3,NOW(), INTERVAL '6 months','MONTHLY');
+
+
